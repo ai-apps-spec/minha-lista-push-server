@@ -1,0 +1,17 @@
+# Deploy no Render (plano Free) via Blueprint.
+# O nome do servico define a URL https://minha-lista-push-server.onrender.com,
+# que e a URL embutida no app (PushRegistrar.SERVER_URL). Se o nome estiver
+# ocupado e mudar, trocar a URL no app e gerar um APK novo.
+services:
+  - type: web
+    name: minha-lista-push-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      # JSON inteiro da conta de servico do Firebase (colar no painel do
+      # Render; nunca commitar o arquivo no repositorio).
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false

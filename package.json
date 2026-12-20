@@ -1,0 +1,1 @@
+{"description":"Servidor de disparo das notificacoes push (FCM) das compras agendadas do Minha Lista","engines":{"node":">=18"},"main":"server.js","name":"minha-lista-push-server","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
