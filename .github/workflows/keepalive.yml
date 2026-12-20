@@ -1,0 +1,11 @@
+name: Manter servidor acordado
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping no servidor de push
+        run: curl -s --max-time 90 https://minha-lista-push-server.onrender.com/health
