@@ -202,6 +202,8 @@ async function sendPush(reminder) {
             id: String(reminder.id),
             label: String(reminder.label || ''),
             triggerAtMillis: String(reminder.triggerAtMillis),
+            // MODIFICACAO v4.2.1: 'teste' para o push imediato de teste.
+            kind: String(reminder.kind || 'lembrete'),
           },
           android: {
             priority: 'HIGH',
@@ -361,6 +363,29 @@ const server = http.createServer(async (req, res) => {
       }
       console.log('Sync:', wanted.size, 'lembrete(s),', removed, 'removido(s)');
       return sendJson(res, 200, { ok: true, saved: wanted.size, removed });
+    }
+
+    // MODIFICACAO v4.2.1: push imediato de teste para o token do aparelho
+    // (botao "Testar push" no app). Nao grava nada.
+    if (req.method === 'POST' && path === '/teste') {
+      const body = await readJson(req);
+      if (!body || typeof body.token !== 'string' || !body.token) {
+        return sendJson(res, 400, { ok: false, error: 'token obrigatorio' });
+      }
+      try {
+        await sendPush({
+          id: 'teste-push',
+          token: body.token,
+          label: 'Teste do Minha Lista',
+          triggerAtMillis: Date.now(),
+          kind: 'teste',
+        });
+        console.log('Push de teste enviado');
+        return sendJson(res, 200, { ok: true });
+      } catch (e) {
+        console.error('Push de teste falhou:', e.message);
+        return sendJson(res, 502, { ok: false, error: 'FCM recusou o envio' });
+      }
     }
 
     const deleteMatch = path.match(/^\/lembretes\/(.+)$/);
