@@ -21,7 +21,7 @@ const http = require('http');
 const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT || 10000);
-const CHECK_INTERVAL_MS = Number(process.env.CHECK_INTERVAL_MS || 20000);
+const CHECK_INTERVAL_MS = Number(process.env.CHECK_INTERVAL_MS || 5000);
 const COLLECTION = 'lembretes';
 
 let serviceAccount = null;
